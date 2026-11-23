@@ -94,10 +94,11 @@ export async function POST(req: Request) {
 
   const answer = data && typeof data === "object" ? (data as { answer?: unknown }).answer : undefined;
   const handoff = data && typeof data === "object" ? (data as { escalationNeeded?: unknown }).escalationNeeded === true : false;
+  const hasEmail = data && typeof data === "object" ? (data as { hasEmail?: unknown }).hasEmail === true : false;
   if (typeof answer !== "string" || answer.trim() === "") {
     console.error("[chat] the chatbot flow answered with an unexpected shape");
     return unavailable();
   }
 
-  return Response.json({ answer: answer.trim().slice(0, 1500), handoff }, { headers: HEADERS });
+  return Response.json({ answer: answer.trim().slice(0, 1500), handoff, hasEmail }, { headers: HEADERS });
 }

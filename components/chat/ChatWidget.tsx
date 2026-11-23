@@ -100,10 +100,15 @@ export function ChatWidget({ ready }: { ready: boolean }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text, sessionId: sessionId(), page: window.location.pathname }),
       });
-      const data = (await res.json().catch(() => null)) as { answer?: string; handoff?: boolean; error?: string } | null;
+      const data = (await res.json().catch(() => null)) as {
+        answer?: string;
+        handoff?: boolean;
+        hasEmail?: boolean;
+        error?: string;
+      } | null;
       if (res.ok && data?.answer) {
         push("bot", data.answer);
-        if (data.handoff) push("bot", "If you'd like a person to follow up, type your email address here.");
+        if (data.handoff && !data.hasEmail) push("bot", "If you'd like a person to follow up, type your email address here.");
       } else {
         push("bot", data?.error ?? "Sorry, something went wrong. Please try again.");
       }
