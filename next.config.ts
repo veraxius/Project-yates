@@ -43,7 +43,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com",
   "font-src 'self' data:",
-  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com${isDev ? " ws: wss:" : ""}`, // ws only for hot reload in dev
+  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com${isDev ? " ws: wss:" : ""}`, // ws only for hot reload in dev
   "frame-src https://www.googletagmanager.com", // noscript fallback iframe (GTM)
   "object-src 'none'",
   "base-uri 'self'",

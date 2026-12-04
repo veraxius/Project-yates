@@ -82,26 +82,27 @@ const organizationJsonLd = {
   sameAs: socialLinks.filter((s) => s.href).map((s) => s.href),
 };
 
-const GTM_ID = "GTM-PHVRS29F";
+// GA4 property "Yacht Broker University", web stream https://ybuniversity.com
+// (analytics.google.com > Admin > Data streams). Loaded directly with gtag.js;
+// no Tag Manager container in between, since the one the site used to load
+// (GTM-PHVRS29F) is not reachable from this agency's Google account.
+const GA_MEASUREMENT_ID = "G-Q2BQ0E7TJ0";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${cormorant.variable} h-full`}>
       <body className="flex min-h-full flex-col">
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-        <Script id="gtm-base" strategy="afterInteractive">
+        <Script
+          id="ga4-base"
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        />
+        <Script id="ga4-config" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());`}
+          gtag('js', new Date());
+          gtag('config', '${GA_MEASUREMENT_ID}');`}
         </Script>
-        <Script id="gtm" strategy="afterInteractive" src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
         {/* Fixed, build-time JSON authored above, not visitor input. */}
         <script
           type="application/ld+json"
