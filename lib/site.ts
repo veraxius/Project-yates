@@ -17,8 +17,11 @@ export const SCHOOL_URL = "https://ybuniversity.learnworlds.com";
 // The course page on LearnWorlds: members go in, everyone else sees the course
 // with its buy button. Every "Enroll" and "Log In" button on this site goes here.
 export const COURSE_URL = `${SCHOOL_URL}/course/the-modern-yacht-broker`;
-export const LOGIN_HREF = COURSE_URL;
-export const ENROLL_HREF = COURSE_URL;
+// TEMPORARY (until the course content goes live on LearnWorlds, expected
+// Monday): point Enroll/Log In at the Discovery Pass form instead of
+// LearnWorlds. Revert both back to COURSE_URL once the course is ready.
+export const LOGIN_HREF = "/discovery-pass";
+export const ENROLL_HREF = "/discovery-pass";
 
 // Social accounts shown as icons in the footer. An icon appears only once its
 // address is filled in, so the footer never shows a dead link.
