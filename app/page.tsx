@@ -85,7 +85,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-navy-950/5" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/85 via-navy-950/50 to-transparent to-75%" />
-        <div className="container-x pb-20 pt-32 lg:pb-28">
+        <div className="container-x pb-20 pt-20 sm:pt-32 lg:pb-28">
           <div className="flex items-center gap-4">
             <p className="eyebrow rise !text-sand" style={at(400)}>YB UNIVERSITY</p>
             <span aria-hidden className="line-draw block h-px w-14 bg-sand" />
@@ -105,7 +105,7 @@ export default function Home() {
             </p>
           </div>
           <div
-            className="rise mt-10 flex flex-col gap-4 sm:flex-row"
+            className="rise mb-16 mt-6 flex flex-col gap-4 sm:mb-0 sm:mt-10 sm:flex-row"
             style={at(1700)}
           >
             <Cta href="/#experience" variant="light">EXPLORE THE EXPERIENCE</Cta>

@@ -70,6 +70,7 @@ export function Header() {
   }, [open]);
 
   return (
+    <>
     <header
       ref={headerRef}
       className={`sticky top-0 z-50 border-b border-white/10 bg-navy-950 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] motion-reduce:duration-0 ${
@@ -148,11 +149,12 @@ export function Header() {
           </button>
         </div>
       </div>
+    </header>
 
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto overscroll-contain border-t border-white/10 bg-navy-950 pb-[env(safe-area-inset-bottom)] text-white xl:hidden"
+          className="fixed inset-x-0 bottom-0 top-[4.5rem] z-50 overflow-y-auto overscroll-contain border-t border-white/10 bg-navy-950 pb-[env(safe-area-inset-bottom)] text-white xl:hidden"
         >
           <nav aria-label="Mobile" className="container-x flex flex-col py-8">
             {nav.map((item) => (
@@ -176,6 +178,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }

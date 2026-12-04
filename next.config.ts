@@ -30,13 +30,20 @@ const isDev = process.env.NODE_ENV === "development";
 //   img-src     https://www.googletagmanager.com https://www.google-analytics.com (GTM's noscript pixel)
 //   connect-src https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com
 //   frame-src   https://www.googletagmanager.com (GTM's noscript iframe fallback)
+//
+// Cloudflare Web Analytics injects its own beacon script at the edge
+// (static.cloudflareinsights.com) once turned on for the zone in the Cloudflare
+// dashboard - it is not something this app loads itself, so it needs the same
+// allowances as GTM or its beacon is silently blocked by this CSP:
+//   script-src  https://static.cloudflareinsights.com
+//   connect-src https://cloudflareinsights.com
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`, // eval only for dev tooling
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com${isDev ? " 'unsafe-eval'" : ""}`, // eval only for dev tooling
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com",
   "font-src 'self' data:",
-  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com${isDev ? " ws: wss:" : ""}`, // ws only for hot reload in dev
+  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com${isDev ? " ws: wss:" : ""}`, // ws only for hot reload in dev
   "frame-src https://www.googletagmanager.com", // noscript fallback iframe (GTM)
   "object-src 'none'",
   "base-uri 'self'",
