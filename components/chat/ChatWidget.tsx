@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -140,9 +141,18 @@ export function ChatWidget({ ready }: { ready: boolean }) {
           className="fixed bottom-20 right-4 z-40 flex max-h-[min(34rem,calc(100svh-6.5rem))] w-[min(24rem,calc(100vw-2rem))] flex-col border border-navy-900/20 bg-white shadow-2xl"
         >
           <header className="flex items-center justify-between gap-4 bg-navy-950 px-4 py-3 text-white">
-            <div>
-              <p className="eyebrow !text-sand">YB UNIVERSITY</p>
-              <p className="h-display text-xl leading-tight">Ask us anything</p>
+            <div className="flex items-center gap-3">
+              <Image
+                src="/ahoya-avatar.png"
+                alt="AHOYA, the YB University assistant"
+                width={44}
+                height={44}
+                className="h-11 w-11 shrink-0 rounded-full border border-sand/60 object-cover"
+              />
+              <div>
+                <p className="eyebrow !text-sand">YB UNIVERSITY</p>
+                <p className="h-display text-xl leading-tight">Ask us anything</p>
+              </div>
             </div>
             <button
               ref={closeButton}
@@ -269,11 +279,16 @@ export function ChatWidget({ ready }: { ready: boolean }) {
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((value) => !value)}
-        className="fixed bottom-4 right-4 z-40 inline-flex min-h-12 items-center gap-2.5 border border-sand bg-navy-950 px-5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white shadow-lg transition-colors duration-300 hover:bg-navy-800"
+        className="fixed bottom-4 right-4 z-40 inline-flex min-h-12 items-center gap-2.5 border border-sand bg-navy-950 py-1 pl-1 pr-5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white shadow-lg transition-colors duration-300 hover:bg-navy-800"
       >
-        <svg aria-hidden width="18" height="18" viewBox="0 0 18 18" fill="none" className="text-sand">
-          <path d="M2 3h14v9H8l-4 3.5V12H2V3z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-        </svg>
+        <Image
+          src="/ahoya-avatar.png"
+          alt=""
+          aria-hidden
+          width={40}
+          height={40}
+          className="h-10 w-10 shrink-0 rounded-full border border-sand/60 object-cover"
+        />
         {open ? "Close" : "Ask us"}
       </button>
     </div>

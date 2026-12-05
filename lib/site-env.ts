@@ -48,7 +48,7 @@ export function canonicalFor(path: string): { canonical: string } | undefined {
 export const SITE_NAME = "YB University";
 export const DEFAULT_TITLE = "YB University | Discover a World. Make It Yours.";
 export const DEFAULT_DESCRIPTION =
-  "YB University is the education and professional development platform connected to Palm Beach Yachts: professional learning, real-world experiences, industry connections, and selected opportunities.";
+  "YB University is the education platform connected to Palm Beach Yachts: learning, real-world experiences, industry connections, and opportunities.";
 
 // The hero image already used on the home page, reused as the one social-share
 // (Open Graph / Twitter Card) image across the whole site. Its own pixel size is

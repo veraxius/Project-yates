@@ -1,8 +1,16 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { allowIndexing, publicSiteUrl } from "../lib/site-env";
 
-// Built from ROBOTS_ALLOW_INDEX (see lib/site-env.ts). Default: block everything.
-export default function robots(): MetadataRoute.Robots {
+// Nothing here depends on the request, so with cacheComponents on, Next would
+// otherwise render this once at build time and freeze whatever
+// NEXT_PUBLIC_SITE_URL/ROBOTS_ALLOW_INDEX were set to then - a later env var
+// change in Railway would need a build with an empty cache to ever take
+// effect. connection() opts it into per-request rendering instead, the
+// cacheComponents-compatible way to do what app/sitemap.ts already gets for
+// free from calling `new Date()`.
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  await connection();
   if (!allowIndexing()) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
