@@ -307,7 +307,7 @@ export default function AboutPage() {
       <section className="py-24 lg:py-32">
         <div className="container-x">
           <Reveal>
-            <div className="rounded-2xl bg-navy-950 p-10 text-white sm:p-14">
+            <div className="bg-navy-950 p-10 text-white sm:p-14">
               <p className="eyebrow !text-sand">09 / WHAT WE BELIEVE</p>
               <div className="mt-8 space-y-3">
                 {belief.map((line, i) => (
@@ -318,15 +318,15 @@ export default function AboutPage() {
               </div>
             </div>
           </Reveal>
-          <Reveal delay={100}>
-            <Photo
-              src="/about-sailboat-dusk.jpg"
-              alt="Sailboat silhouetted against the ocean at dusk"
-              sizes="100vw"
-              className="mt-2 aspect-[16/9] w-full rounded-b-2xl lg:aspect-[21/9]"
-            />
-          </Reveal>
         </div>
+        <Reveal delay={100}>
+          <Photo
+            src="/about-sailboat-dusk.jpg"
+            alt="Sailboat silhouetted against the ocean at dusk"
+            sizes="100vw"
+            className="aspect-[16/9] w-full lg:aspect-[21/9]"
+          />
+        </Reveal>
       </section>
 
       <section className="bg-navy-950 py-24 text-white lg:py-32">
