@@ -304,7 +304,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-32">
+      <section className="pt-24 lg:pt-32">
         <div className="container-x">
           <Reveal>
             <div className="bg-navy-950 p-10 text-white sm:p-14">
