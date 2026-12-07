@@ -12,7 +12,7 @@ const at = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const components = [
   {
     n: "01",
-    name: "YB LEARN",
+    name: "YBU LEARN",
     title: "KNOW THE BUSINESS.",
     body: "Master the foundations of yacht brokerage through practical lessons, industry knowledge, and professional challenges.",
     tags: "Professional learning · Assessments · Credential",
@@ -24,7 +24,7 @@ const components = [
   },
   {
     n: "02",
-    name: "YB EXPERIENCE",
+    name: "YBU EXPERIENCE",
     title: "GET CLOSER TO THE INDUSTRY.",
     body: "Explore yachts, visit marinas, meet industry professionals, and take part in selected experiences.",
     tags: "Yacht tours · Events · Industry encounters",
@@ -36,7 +36,7 @@ const components = [
   },
   {
     n: "03",
-    name: "YB NETWORK",
+    name: "YBU NETWORK",
     title: "MEET YOUR INDUSTRY.",
     body: "Connect with ambitious peers, experienced professionals, mentors, and people who understand the business.",
     tags: "Community · Connections · Mentorship",
@@ -48,7 +48,7 @@ const components = [
   },
   {
     n: "04",
-    name: "YB OPPORTUNITIES",
+    name: "YBU OPPORTUNITIES",
     title: "TURN CAPABILITY INTO OPPORTUNITY.",
     body: "Build your portfolio, demonstrate your skills, and apply for selected projects and professional opportunities.",
     tags: "Projects · Talent · Professional pathways",
@@ -109,7 +109,7 @@ export default function Home() {
             style={at(1700)}
           >
             <Cta href="/#experience" variant="light">EXPLORE THE EXPERIENCE</Cta>
-            <Cta href="/learn" variant="outline-light">DISCOVER YB LEARN</Cta>
+            <Cta href="/learn" variant="outline-light">DISCOVER YBU LEARN</Cta>
           </div>
         </div>
       </section>
@@ -204,7 +204,7 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(3,31,60,0.92)_0%,rgba(3,31,60,0.72)_40%,rgba(3,31,60,0.25)_70%,rgba(3,31,60,0)_100%)]" />
         <div className="container-x py-28">
           <Reveal className="max-w-3xl">
-            <p className="eyebrow !text-sand">THE YB BROKER CERTIFICATION EXPERIENCE</p>
+            <p className="eyebrow !text-sand">THE YBU BROKER CERTIFICATION EXPERIENCE</p>
             <h2 className="h-display mt-6 text-[clamp(2.25rem,11vw,3rem)] sm:text-6xl lg:text-7xl">
               YOUR FIRST STEP INTO YACHT BROKERAGE.
             </h2>
@@ -305,12 +305,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 07. YB Opportunities */}
+      {/* 07. YBU Opportunities */}
       <section className="bg-navy-950 text-white">
         <div className="grid lg:grid-cols-2">
           <div className="container-x flex items-center py-24 lg:max-w-none lg:py-32 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))] lg:pr-20">
             <Reveal>
-              <p className="eyebrow !text-sand">YB OPPORTUNITIES</p>
+              <p className="eyebrow !text-sand">YBU OPPORTUNITIES</p>
               <h2 className="h-display mt-6 text-5xl sm:text-6xl">{"DON'T STOP AT LEARNING."}</h2>
               <p className="h-display mt-5 text-2xl text-sky sm:text-3xl">Show us what you can do.</p>
               <p className="lead mt-8 text-white/80">
@@ -326,7 +326,7 @@ export default function Home() {
                 Your next step starts with what you can demonstrate.
               </p>
               <div className="mt-10">
-                <Cta href="/opportunities" variant="light">DISCOVER YB OPPORTUNITIES</Cta>
+                <Cta href="/opportunities" variant="light">DISCOVER YBU OPPORTUNITIES</Cta>
               </div>
             </Reveal>
           </div>

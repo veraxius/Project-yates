@@ -10,9 +10,9 @@ import { ENROLL_HREF } from "../../lib/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/learn",
-  title: "YB Learn",
+  title: "YBU Learn",
   description:
-    "The YB Broker Certification Experience: Yacht Brokerage Professional Foundations. 16 modules, practical assignments, competency assessments and one final challenge.",
+    "The YBU Broker Certification Experience: Yacht Brokerage Professional Foundations. 16 modules, practical assignments, competency assessments and one final challenge.",
 });
 
 export default function LearnPage() {
@@ -20,14 +20,14 @@ export default function LearnPage() {
     <>
       <PageHero
         label="THE FLAGSHIP EDUCATION PRODUCT"
-        name="YB LEARN"
+        name="YBU LEARN"
         title="LEARN THE BUSINESS. BUILD THE SKILLS."
         variant={1}
         src="/superyacht-bridge.png"
         alt="Helm station of a luxury yacht with navigation and engine monitoring screens"
         objectPosition="60% 50%"
       >
-        <p className="text-xl text-white/90">The YB Broker Certification Experience</p>
+        <p className="text-xl text-white/90">The YBU Broker Certification Experience</p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row">
           <Cta href={ENROLL_HREF} variant="light">ENROLL NOW</Cta>
           <Cta href="#curriculum" variant="outline-light">EXPLORE THE 16 MODULES</Cta>

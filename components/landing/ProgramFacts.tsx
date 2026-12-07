@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { course, curriculum, included } from "../../lib/course";
 
-// The real facts of the YB Learn program, for the landing pages that talk about
+// The real facts of the YBU Learn program, for the landing pages that talk about
 // it. Everything comes from lib/course.ts, the same source as the /learn page,
 // so the two can never disagree.
 export function ProgramFacts() {

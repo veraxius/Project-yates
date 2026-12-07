@@ -7,7 +7,7 @@ import { Reveal } from "../../components/Reveal";
 
 export const metadata: Metadata = pageMetadata({
   path: "/yb-experience",
-  title: "YB Experience",
+  title: "YBU Experience",
   description:
     "Yacht visits, marina experiences, industry conversations, and professional events that take learning beyond the screen.",
 });
@@ -40,7 +40,7 @@ export default function ExperiencePage() {
     <>
       <PageHero
         label="EVENTS & INDUSTRY EXPERIENCES"
-        name="YB EXPERIENCE"
+        name="YBU EXPERIENCE"
         title="DON'T JUST STUDY YACHTING. GET CLOSER TO IT."
         variant={3}
         src="/marina-networking-event.png"
@@ -56,7 +56,7 @@ export default function ExperiencePage() {
               The best way to understand the industry is to experience it.
             </h2>
             <p className="lead mt-8 text-navy-900/75">
-              YB Experience brings learning beyond the screen through selected yacht visits, marina experiences, industry conversations, and professional events.
+              YBU Experience brings learning beyond the screen through selected yacht visits, marina experiences, industry conversations, and professional events.
             </p>
           </Reveal>
           <Reveal delay={120}>

@@ -6,7 +6,7 @@ import { Reveal } from "../../components/Reveal";
 
 export const metadata: Metadata = pageMetadata({
   path: "/opportunities",
-  title: "YB Opportunities",
+  title: "YBU Opportunities",
   description:
     "Connecting qualified and selected participants with projects, mentorship, and professional development pathways within the Palm Beach Yachts ecosystem.",
 });
@@ -41,7 +41,7 @@ export default function OpportunitiesPage() {
     <>
       <PageHero
         label="TALENT & BUSINESS PIPELINE"
-        name="YB OPPORTUNITIES"
+        name="YBU OPPORTUNITIES"
         title="TURN WHAT YOU KNOW INTO WHAT YOU CAN DO."
         variant={5}
         src="/broker-working-yacht-view.png"
@@ -59,7 +59,7 @@ export default function OpportunitiesPage() {
           </Reveal>
           <Reveal delay={120}>
             <p className="lead text-navy-900/75">
-              YB Opportunities connects qualified and selected participants with potential projects, mentorship, and professional development pathways within the Palm Beach Yachts ecosystem.
+              YBU Opportunities connects qualified and selected participants with potential projects, mentorship, and professional development pathways within the Palm Beach Yachts ecosystem.
             </p>
           </Reveal>
         </div>

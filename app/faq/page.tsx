@@ -45,7 +45,7 @@ const next = [
     label: "BEYOND THE SCREEN",
     title: "Want to experience yachting?",
     text: "Discover the vision for optional yacht visits and industry experiences.",
-    link: "Discover YB Experience",
+    link: "Discover YBU Experience",
     href: FAQ_LINKS.experiences,
   },
 ];

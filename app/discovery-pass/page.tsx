@@ -7,9 +7,9 @@ import { pageMetadata } from "../../lib/site-env";
 
 export const metadata: Metadata = pageMetadata({
   path: "/discovery-pass",
-  title: "The YB Discovery Pass",
+  title: "The YBU Discovery Pass",
   description:
-    "Your world starts here. Discover introductory learning, explore upcoming experiences, and find the YB path that fits your interests.",
+    "Your world starts here. Discover introductory learning, explore upcoming experiences, and find the YBU path that fits your interests.",
 });
 
 // The shared free registration, for people who arrive without a campaign page.
@@ -35,10 +35,10 @@ export default function DiscoveryPassPage() {
             <p className="eyebrow !text-sky">FREE REGISTRATION</p>
             <span aria-hidden className="block h-px w-14 bg-sky" />
           </div>
-          <h1 className="h-display mt-6 text-[clamp(2.5rem,6vw,4.5rem)]">The YB Discovery Pass</h1>
+          <h1 className="h-display mt-6 text-[clamp(2.5rem,6vw,4.5rem)]">The YBU Discovery Pass</h1>
           <p className="h-display mt-5 text-2xl text-white/90 sm:text-3xl">Your world starts here.</p>
           <p className="mt-6 max-w-xl leading-relaxed text-white/75">
-            Discover introductory learning, explore upcoming experiences, and find the YB path that
+            Discover introductory learning, explore upcoming experiences, and find the YBU path that
             fits your interests.
           </p>
         </div>

@@ -8,7 +8,7 @@ import { ENROLL_HREF } from "../../lib/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/network",
-  title: "YB Network",
+  title: "YBU Network",
   description:
     "A focused community of students, emerging professionals, experienced industry members, and mentors.",
 });
@@ -38,7 +38,7 @@ export default function NetworkPage() {
     <>
       <PageHero
         label="COMMUNITY & PROFESSIONAL RELATIONSHIPS"
-        name="YB NETWORK"
+        name="YBU NETWORK"
         title="YOUR PEOPLE. YOUR INDUSTRY. YOUR NEXT CONNECTION."
         variant={4}
         src="/captain-crew-meeting.png"
@@ -56,7 +56,7 @@ export default function NetworkPage() {
           </Reveal>
           <Reveal delay={120}>
             <p className="lead text-navy-900/75">
-              YB Network brings together students, emerging professionals, experienced industry members, and mentors in one focused community.
+              YBU Network brings together students, emerging professionals, experienced industry members, and mentors in one focused community.
             </p>
             <p className="lead mt-5 text-navy-900/75">
               A place to exchange knowledge, discuss the business, share ideas, and build meaningful professional connections.
@@ -103,7 +103,7 @@ export default function NetworkPage() {
               A focused community built around knowledge, contribution, and professional relationships.
             </p>
             <div className="mt-10 flex justify-center">
-              <Cta href={ENROLL_HREF} variant="light">JOIN THE YB NETWORK</Cta>
+              <Cta href={ENROLL_HREF} variant="light">JOIN THE YBU NETWORK</Cta>
             </div>
           </Reveal>
         </div>

@@ -23,7 +23,7 @@ export default function TermsPage() {
         {
           heading: "The program",
           paragraphs: [
-            "YB University offers professional learning for people interested in yacht brokerage, including the YB Broker Certification Experience (16 modules, practical assignments, competency assessments and a final challenge), and access to related experiences, a community and selected opportunities.",
+            "YB University offers professional learning for people interested in yacht brokerage, including the YBU Broker Certification Experience (16 modules, practical assignments, competency assessments and a final challenge), and access to related experiences, a community and selected opportunities.",
             "Course content is delivered through the LearnWorlds learning platform. [LEGAL REVIEW REQUIRED: confirm program description and access period.]",
           ],
         },

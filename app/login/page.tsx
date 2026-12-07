@@ -58,7 +58,7 @@ export default function LoginPage() {
             <p className="mt-8 border-t border-navy-900/15 pt-6 text-sm text-navy-900/70">
               Not a member yet?{" "}
               <a href={ENROLL_HREF} className="font-semibold underline underline-offset-4">
-                Enroll in YB Learn
+                Enroll in YBU Learn
               </a>
               . Only people who have enrolled have an account.
             </p>

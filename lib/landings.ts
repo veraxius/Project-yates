@@ -26,7 +26,7 @@ export type LandingSection = {
   image?: LandingImage;
   /** Dark band with the page's main button: the visible offer. */
   cta?: boolean;
-  /** Adds the real facts of the YB Learn program under the text. */
+  /** Adds the real facts of the YBU Learn program under the text. */
   program?: boolean;
 };
 
@@ -66,10 +66,10 @@ export const landings = {
     path: "/discover",
     formId: "discover",
     faqAudience: "genz",
-    audience: "YB DISCOVER",
+    audience: "YBU DISCOVER",
     metaTitle: "Wait. That's a Career?",
     metaDescription:
-      "Discover the business of yachting through real people, practical learning, and experiences that show you what's possible. Start with a free YB Discovery Pass.",
+      "Discover the business of yachting through real people, practical learning, and experiences that show you what's possible. Start with a free YBU Discovery Pass.",
     accent: "sky",
     hero: {
       headline: "Wait. That's a Career?",
@@ -121,7 +121,7 @@ export const landings = {
       {
         title: "Start free. Go further when you're ready.",
         paragraphs: [
-          "Get your YB Discovery Pass. Explore introductory learning, find upcoming experiences, and discover which professional path interests you.",
+          "Get your YBU Discovery Pass. Explore introductory learning, find upcoming experiences, and discover which professional path interests you.",
         ],
         cta: true,
       },
@@ -137,7 +137,7 @@ export const landings = {
     path: "/reinvent",
     formId: "reinvent",
     faqAudience: "millennials",
-    audience: "YB REINVENT",
+    audience: "YBU REINVENT",
     metaTitle: "Your Next Chapter Could Take You Places",
     metaDescription:
       "You've built experience. Now build something different. YB University introduces you to the business of yachting through structured education, industry connections, and practical experiences.",
@@ -211,7 +211,7 @@ export const landings = {
     path: "/entrepreneurs",
     formId: "entrepreneurs",
     faqAudience: "entrepreneurs",
-    audience: "YB ENTREPRENEURS",
+    audience: "YBU ENTREPRENEURS",
     metaTitle: "Learn the Business. Build Your Future.",
     metaDescription:
       "An industry to understand. Skills to develop. Opportunities to explore. Discover how the business of yachting works and how professionals create value in a specialized market.",
@@ -268,7 +268,7 @@ export const landings = {
         id: "program",
         title: "From learning to application.",
         paragraphs: [
-          "Explore how YB Learn builds foundational knowledge and how eligible participants may apply for selected YB Opportunities projects.",
+          "Explore how YBU Learn builds foundational knowledge and how eligible participants may apply for selected YBU Opportunities projects.",
         ],
         program: true,
       },
@@ -291,10 +291,10 @@ export const landings = {
     path: "/creators",
     formId: "creators",
     faqAudience: "creators",
-    audience: "YB CREATORS COLLECTIVE",
+    audience: "YBU CREATORS COLLECTIVE",
     metaTitle: "Find Your Niche. Build Your Voice.",
     metaDescription:
-      "Your next great story might be waiting on the water. The YB Creators Collective is a proposed community for storytellers ready to discover the world behind yachting.",
+      "Your next great story might be waiting on the water. The YBU Creators Collective is a proposed community for storytellers ready to discover the world behind yachting.",
     accent: "sky",
     hero: {
       headline: "Find Your Niche. Build Your Voice.",
@@ -302,7 +302,7 @@ export const landings = {
       paragraphs: [
         "You know how to create content. But what makes your content different?",
         "A distinctive perspective. Access to people worth listening to. A subject your audience hasn't explored a thousand times.",
-        "Welcome to the YB Creators Collective. A proposed community for emerging storytellers, creators, and digital voices ready to discover the world behind yachting.",
+        "Welcome to the YBU Creators Collective. A proposed community for emerging storytellers, creators, and digital voices ready to discover the world behind yachting.",
       ],
       closing: "Don't just create more content. Create something worth following.",
       image: {
@@ -346,7 +346,7 @@ export const landings = {
       },
       {
         id: "challenge",
-        title: "Introducing the YB Creator Challenge.",
+        title: "Introducing the YBU Creator Challenge.",
         paragraphs: [
           "One industry. Your perspective.",
           "Selected participants receive a creative brief and an opportunity to develop an original story about the yachting industry. Work is evaluated for originality, accuracy, storytelling, production quality, and audience relevance.",
@@ -373,17 +373,17 @@ export const landings = {
     path: "/campus",
     formId: "campus",
     faqAudience: "college",
-    audience: "YB CAMPUS EXPERIENCE",
+    audience: "YBU CAMPUS EXPERIENCE",
     metaTitle: "Your Campus. Your Crew. Your Next Adventure.",
     metaDescription:
-      "Some of the best things you'll learn won't happen in a classroom. Discover yachting through people, events, creative challenges and professional connections with YB Campus Experience.",
+      "Some of the best things you'll learn won't happen in a classroom. Discover yachting through people, events, creative challenges and professional connections with YBU Campus Experience.",
     accent: "sky",
     hero: {
       headline: "Your Campus. Your Crew. Your Next Adventure.",
       subhead: "Some of the best things you'll learn won't happen in a classroom.",
       paragraphs: [
         "College opens doors. What if one of those doors led to an industry you never imagined?",
-        "Meet YB Campus Experience. Discover yachting through people, events, creative challenges, professional connections, and experiences that could change the way you think about your future.",
+        "Meet YBU Campus Experience. Discover yachting through people, events, creative challenges, professional connections, and experiences that could change the way you think about your future.",
       ],
       closing: "No yacht knowledge required. No career decision needed. Just curiosity.",
       image: {
@@ -403,7 +403,7 @@ export const landings = {
         ],
       },
       {
-        title: "Introducing YB Campus Crew.",
+        title: "Introducing YBU Campus Crew.",
         paragraphs: [
           "Your connection to a world beyond campus.",
           "Meet other curious students, explore the industry, participate in approved experiences, and build connections beyond your usual circle.",
@@ -418,23 +418,23 @@ export const landings = {
         title: "Five ways to get involved.",
         items: [
           {
-            label: "YB Discovery Days",
+            label: "YBU Discovery Days",
             text: "Campus conversations, interactive demonstrations, and unexpected career insights.",
           },
           {
-            label: "YB Step Aboard",
+            label: "YBU Step Aboard",
             text: "Approved, supervised marina and yacht experiences with industry professionals.",
           },
           {
-            label: "YB Campus Creator Challenge",
+            label: "YBU Campus Creator Challenge",
             text: "Turn what you discover into original stories, videos, and portfolio work.",
           },
           {
-            label: "YB Business Challenge",
+            label: "YBU Business Challenge",
             text: "Work with other students to solve realistic marketing, business, and technology problems.",
           },
           {
-            label: "YB Campus Crew Ambassadors",
+            label: "YBU Campus Crew Ambassadors",
             text: "Apply to help build your campus community and introduce peers to the industry.",
           },
         ],
@@ -442,7 +442,7 @@ export const landings = {
       {
         title: "One day. A whole new world.",
         paragraphs: [
-          "Introducing the proposed YB Campus Takeover: a campus-to-marina discovery event combining professional conversations, hands-on exploration, networking, and creative challenges.",
+          "Introducing the proposed YBU Campus Takeover: a campus-to-marina discovery event combining professional conversations, hands-on exploration, networking, and creative challenges.",
         ],
         cta: true,
       },

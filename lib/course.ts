@@ -1,11 +1,11 @@
 // Single source of truth for the course shown on /learn.
-// Copy comes from the client's YB LEARN document. Nothing here is invented:
+// Copy comes from the client's YBU LEARN document. Nothing here is invented:
 // the individual module titles were not in the documents, so only the four
 // phases (and their module ranges) are listed.
 // The price is not kept here: it is set in LearnWorlds, where the course is sold.
 
 export const course = {
-  name: "The YB Broker Certification Experience",
+  name: "The YBU Broker Certification Experience",
   title: "Yacht Brokerage Professional Foundations",
   tagline: "Your first step into yacht brokerage.",
   modules: 16,

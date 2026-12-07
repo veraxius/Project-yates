@@ -289,7 +289,7 @@ export function ChatWidget({ ready }: { ready: boolean }) {
           height={40}
           className="h-10 w-10 shrink-0 rounded-full border border-sand/60 object-cover"
         />
-        {open ? "Close" : "Ask us"}
+        {open ? "Close" : "Ask AHOYA"}
       </button>
     </div>
   );

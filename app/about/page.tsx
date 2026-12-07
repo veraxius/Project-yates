@@ -26,7 +26,7 @@ const people = [
   },
   {
     src: "/about-portrait-studio.jpg",
-    alt: "Portrait of a young professional within the YB network",
+    alt: "Portrait of a young professional within the YBU network",
     tag: "Curiosity.",
   },
 ];
@@ -41,7 +41,7 @@ const different = [
 const components = [
   {
     index: "01 / KNOWLEDGE",
-    name: "YB LEARN.",
+    name: "YBU LEARN.",
     tag: "Build your knowledge.",
     body: "Structured learning, practical assignments and educational credentials.",
     src: "/about-laptop-portfolio.jpg",
@@ -49,7 +49,7 @@ const components = [
   },
   {
     index: "02 / EXPOSURE",
-    name: "YB EXPERIENCE.",
+    name: "YBU EXPERIENCE.",
     tag: "Get closer to the industry.",
     body: "Selected experiences, industry encounters and practical exposure.",
     src: "/about-shipyard-team.jpg",
@@ -57,7 +57,7 @@ const components = [
   },
   {
     index: "03 / CONNECTION",
-    name: "YB NETWORK.",
+    name: "YBU NETWORK.",
     tag: "Build meaningful connections.",
     body: "A growing community of emerging talent and industry professionals.",
     src: "/about-marina-networking-event.jpg",
@@ -65,7 +65,7 @@ const components = [
   },
   {
     index: "04 / POSSIBILITY",
-    name: "YB OPPORTUNITIES.",
+    name: "YBU OPPORTUNITIES.",
     tag: "Put your capabilities to work.",
     body: "Professional portfolios, selected projects and career exploration.",
     src: "/about-broker-dockside-review.jpg",
@@ -336,7 +336,7 @@ export default function AboutPage() {
             <h2 className="h-display mt-4 text-4xl sm:text-5xl lg:text-6xl">Discover a World.</h2>
             <p className="h-display text-4xl text-white/50 sm:text-5xl lg:text-6xl">Make It Yours.</p>
             <div className="rule my-10" />
-            <Cta href={ENROLL_HREF} variant="light">EXPLORE YB LEARN</Cta>
+            <Cta href={ENROLL_HREF} variant="light">EXPLORE YBU LEARN</Cta>
           </Reveal>
         </div>
       </section>

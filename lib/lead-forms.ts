@@ -332,10 +332,10 @@ export const leadForms = {
         label: "What would you like to take part in?",
         type: "checkboxes",
         options: [
-          { value: "discovery_days", label: "YB Discovery Days" },
-          { value: "step_aboard", label: "YB Step Aboard" },
-          { value: "creator_challenge", label: "YB Campus Creator Challenge" },
-          { value: "business_challenge", label: "YB Business Challenge" },
+          { value: "discovery_days", label: "YBU Discovery Days" },
+          { value: "step_aboard", label: "YBU Step Aboard" },
+          { value: "creator_challenge", label: "YBU Campus Creator Challenge" },
+          { value: "business_challenge", label: "YBU Business Challenge" },
         ],
       },
       {

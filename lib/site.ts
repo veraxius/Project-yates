@@ -1,12 +1,12 @@
 export const nav = [
   // "The Experience" (/#experience) was removed from the menu: it sat next to
-  // "YB EXPERIENCE" and read like the same tab twice. The home page's hero buttons
+  // "YBU EXPERIENCE" and read like the same tab twice. The home page's hero buttons
   // still scroll to that section.
-  { label: "YB LEARN", href: "/learn", note: "Broker Certification Experience" },
-  { label: "YB EXPERIENCE", href: "/yb-experience", note: "Events & Experiences" },
-  { label: "YB NETWORK", href: "/network", note: "Community & Relationships" },
-  { label: "YB OPPORTUNITIES", href: "/opportunities", note: "Talent & Business Pipeline" },
-  { label: "About YB", href: "/about", note: "Our approach and industry" },
+  { label: "YBU LEARN", href: "/learn", note: "Broker Certification Experience" },
+  { label: "YBU EXPERIENCE", href: "/yb-experience", note: "Events & Experiences" },
+  { label: "YBU NETWORK", href: "/network", note: "Community & Relationships" },
+  { label: "YBU OPPORTUNITIES", href: "/opportunities", note: "Talent & Business Pipeline" },
+  { label: "About YBU", href: "/about", note: "Our approach and industry" },
 ];
 
 // The course lives on LearnWorlds, which owns the accounts, passwords and
@@ -53,10 +53,10 @@ export const footerColumns = [
     title: "EXPLORE",
     links: [
       { label: "The Experience", href: "/#experience" },
-      { label: "YB Learn", href: "/learn" },
-      { label: "YB Experience", href: "/yb-experience" },
-      { label: "YB Network", href: "/network" },
-      { label: "YB Opportunities", href: "/opportunities" },
+      { label: "YBU Learn", href: "/learn" },
+      { label: "YBU Experience", href: "/yb-experience" },
+      { label: "YBU Network", href: "/network" },
+      { label: "YBU Opportunities", href: "/opportunities" },
     ],
   },
   {
