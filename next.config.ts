@@ -41,10 +41,10 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com${isDev ? " 'unsafe-eval'" : ""}`, // eval only for dev tooling
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com",
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://i.ytimg.com",
   "font-src 'self' data:",
   `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com${isDev ? " ws: wss:" : ""}`, // ws only for hot reload in dev
-  "frame-src https://www.googletagmanager.com", // noscript fallback iframe (GTM)
+  "frame-src https://www.googletagmanager.com https://www.youtube.com", // noscript fallback iframe (GTM) + landing-page video embed
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

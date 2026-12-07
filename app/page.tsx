@@ -3,6 +3,7 @@ import { Cta } from "../components/Cta";
 import { Photo } from "../components/Photo";
 import { Reveal } from "../components/Reveal";
 import { RevealWords } from "../components/RevealWords";
+import { YouTubeFacade } from "../components/YouTubeFacade";
 import type { Metadata } from "next";
 import { pageMetadata } from "../lib/site-env";
 
@@ -111,6 +112,17 @@ export default function Home() {
             <Cta href="/#experience" variant="light">EXPLORE THE EXPERIENCE</Cta>
             <Cta href="/learn" variant="outline-light">DISCOVER YBU LEARN</Cta>
           </div>
+        </div>
+      </section>
+
+      {/* Intro video */}
+      <section className="bg-navy-950 py-16 lg:py-20">
+        <div className="container-x">
+          <Reveal>
+            <div className="aspect-video w-full overflow-hidden">
+              <YouTubeFacade videoId="JYfa2lChcf8" title="How to Become a Yacht Broker | YB University" />
+            </div>
+          </Reveal>
         </div>
       </section>
 
