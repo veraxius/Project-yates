@@ -16,13 +16,9 @@ type Message = { id: number; role: "bot" | "user"; text: string };
 // Zoho SalesIQ (loaded in app/layout.tsx, button hidden by default — see
 // globals.css and the ready() call there). We only ever call it from here, to
 // hand the visitor to a live agent once AHOYA/n8n decides a human is needed,
-// so the conversation is picked up from Zoho's own "Chats" tab.
-//
-// visitor.question() only pre-fills the message box — it does not send it, and
-// deliberately so: calling chat.start() alongside it does send it immediately,
-// but that also skips Zoho's own pre-chat form (name/email), since that API is
-// built for starting a chat with no form at all. We want the form, so the
-// visitor still has to press Zoho's own send once — one click, not retyping.
+// so the conversation is picked up from Zoho's own "Chats" tab. Its pre-chat
+// form (name/email/message) opens blank, for the visitor to fill in fresh —
+// nothing from the AHOYA conversation is carried into it.
 //
 // Its own floating bubble (which would normally double as a close/minimize
 // control once the window is open) stays hidden throughout: in this account's
@@ -33,22 +29,14 @@ declare global {
   interface Window {
     $zoho?: {
       salesiq?: {
-        visitor?: { question?: (q: string) => void };
         floatwindow?: { visible?: (state: "show" | "hide") => void };
       };
     };
   }
 }
 
-function startZohoChat(question: string) {
-  const salesiq = window.$zoho?.salesiq;
-  if (!salesiq) return;
-  try {
-    salesiq.visitor?.question?.(question);
-  } catch {
-    // Non-essential: the live chat still opens without the pre-filled question.
-  }
-  salesiq.floatwindow?.visible?.("show");
+function startZohoChat() {
+  window.$zoho?.salesiq?.floatwindow?.visible?.("show");
 }
 
 function closeZohoChat() {
@@ -263,7 +251,7 @@ export function ChatWidget({ ready }: { ready: boolean }) {
               <button
                 type="button"
                 onClick={() => {
-                  startZohoChat(handoffQuestion);
+                  startZohoChat();
                   setHandoffQuestion(null);
                   setLiveChatOpen(true);
                   setOpen(false);
