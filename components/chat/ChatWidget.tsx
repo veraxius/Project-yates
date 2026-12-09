@@ -18,10 +18,11 @@ type Message = { id: number; role: "bot" | "user"; text: string };
 // hand the visitor to a live agent once AHOYA/n8n decides a human is needed,
 // so the conversation is picked up from Zoho's own "Chats" tab.
 //
-// Zoho requires chat.start() to be called from inside a real click handler
-// (it silently no-ops otherwise) — that's also why this can't just happen
-// automatically the moment n8n flags a handoff: we show a button and start
-// the live chat only when the visitor actually clicks it.
+// visitor.question() only pre-fills the message box — it does not send it, and
+// deliberately so: calling chat.start() alongside it does send it immediately,
+// but that also skips Zoho's own pre-chat form (name/email), since that API is
+// built for starting a chat with no form at all. We want the form, so the
+// visitor still has to press Zoho's own send once — one click, not retyping.
 //
 // Its own floating bubble (which would normally double as a close/minimize
 // control once the window is open) stays hidden throughout: in this account's
@@ -33,7 +34,6 @@ declare global {
     $zoho?: {
       salesiq?: {
         visitor?: { question?: (q: string) => void };
-        chat?: { start?: () => void };
         floatwindow?: { visible?: (state: "show" | "hide") => void };
       };
     };
@@ -46,9 +46,8 @@ function startZohoChat(question: string) {
   try {
     salesiq.visitor?.question?.(question);
   } catch {
-    // Non-essential: the live chat still starts without the pre-filled question.
+    // Non-essential: the live chat still opens without the pre-filled question.
   }
-  salesiq.chat?.start?.();
   salesiq.floatwindow?.visible?.("show");
 }
 
@@ -264,7 +263,6 @@ export function ChatWidget({ ready }: { ready: boolean }) {
               <button
                 type="button"
                 onClick={() => {
-                  // Must run inside this click handler: Zoho ignores chat.start() otherwise.
                   startZohoChat(handoffQuestion);
                   setHandoffQuestion(null);
                   setLiveChatOpen(true);
