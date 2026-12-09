@@ -15,23 +15,45 @@ type Message = { id: number; role: "bot" | "user"; text: string };
 
 // Zoho SalesIQ (loaded in app/layout.tsx, button hidden by default — see
 // globals.css and the ready() call there). We only ever call it from here, to
-// pop its real chat window open once AHOYA/n8n decides the visitor needs a
-// human, so a live agent picks the conversation up from Zoho's own "Chats" tab.
+// hand the visitor to a live agent once AHOYA/n8n decides a human is needed,
+// so the conversation is picked up from Zoho's own "Chats" tab.
+//
+// Zoho requires chat.start() to be called from inside a real click handler
+// (it silently no-ops otherwise) — that's also why this can't just happen
+// automatically the moment n8n flags a handoff: we show a button and start
+// the live chat only when the visitor actually clicks it.
+//
+// Its own floating bubble (which would normally double as a close/minimize
+// control once the window is open) stays hidden throughout: in this account's
+// theme, Zoho re-hides that bubble itself the moment the chat window opens, so
+// it can't be relied on for that — the "Close live chat" button below is ours
+// instead, always available once a live chat is open.
 declare global {
   interface Window {
-    $zoho?: { salesiq?: { visitor?: { question?: (q: string) => void }; floatwindow?: { visible?: (state: "show" | "hide") => void } } };
+    $zoho?: {
+      salesiq?: {
+        visitor?: { question?: (q: string) => void };
+        chat?: { start?: () => void };
+        floatwindow?: { visible?: (state: "show" | "hide") => void };
+      };
+    };
   }
 }
 
-function openZohoChat(question: string) {
+function startZohoChat(question: string) {
   const salesiq = window.$zoho?.salesiq;
   if (!salesiq) return;
   try {
     salesiq.visitor?.question?.(question);
   } catch {
-    // Non-essential: the live chat still opens without the pre-filled question.
+    // Non-essential: the live chat still starts without the pre-filled question.
   }
+  salesiq.chat?.start?.();
   salesiq.floatwindow?.visible?.("show");
+}
+
+function closeZohoChat() {
+  window.$zoho?.salesiq?.floatwindow?.visible?.("hide");
 }
 
 const WELCOME =
@@ -72,6 +94,8 @@ export function ChatWidget({ ready }: { ready: boolean }) {
   const [messages, setMessages] = useState<Message[]>([{ id: 0, role: "bot", text: WELCOME }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [handoffQuestion, setHandoffQuestion] = useState<string | null>(null);
+  const [liveChatOpen, setLiveChatOpen] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -115,6 +139,7 @@ export function ChatWidget({ ready }: { ready: boolean }) {
     if (!text || busy) return;
     setInput("");
     setBusy(true);
+    setHandoffQuestion(null);
     push("user", text);
     try {
       const res = await fetch("/api/chat", {
@@ -131,8 +156,8 @@ export function ChatWidget({ ready }: { ready: boolean }) {
       if (res.ok && data?.answer) {
         push("bot", data.answer);
         if (data.handoff) {
-          push("bot", "Let me connect you with a member of our team now.");
-          openZohoChat(text);
+          push("bot", "I can connect you with a member of our team.");
+          setHandoffQuestion(text);
         }
       } else {
         push("bot", data?.error ?? "Sorry, something went wrong. Please try again.");
@@ -235,6 +260,21 @@ export function ChatWidget({ ready }: { ready: boolean }) {
                 Typing…
               </p>
             )}
+            {handoffQuestion && !busy && (
+              <button
+                type="button"
+                onClick={() => {
+                  // Must run inside this click handler: Zoho ignores chat.start() otherwise.
+                  startZohoChat(handoffQuestion);
+                  setHandoffQuestion(null);
+                  setLiveChatOpen(true);
+                  setOpen(false);
+                }}
+                className="min-h-10 border border-navy-900 bg-navy-900 px-4 text-left text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-navy-700"
+              >
+                Talk to a team member
+              </button>
+            )}
             {messages.length === 1 && !busy && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {SUGGESTIONS.map((suggestion) => (
@@ -297,24 +337,40 @@ export function ChatWidget({ ready }: { ready: boolean }) {
         </section>
       )}
 
-      <button
-        ref={launcher}
-        type="button"
-        aria-expanded={open}
-        aria-controls={open ? panelId : undefined}
-        onClick={() => setOpen((value) => !value)}
-        className="fixed bottom-4 right-4 z-40 inline-flex min-h-12 items-center gap-2.5 border border-sand bg-navy-950 py-1 pl-1 pr-5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white shadow-lg transition-colors duration-300 hover:bg-navy-800"
-      >
-        <Image
-          src="/ahoya-avatar.png"
-          alt=""
-          aria-hidden
-          width={40}
-          height={40}
-          className="h-10 w-10 shrink-0 rounded-full border border-sand/60 object-cover"
-        />
-        {open ? "Close" : "Ask AHOYA"}
-      </button>
+      {liveChatOpen ? (
+        // Zoho's own bubble can't be relied on as a close control here (see the
+        // comment above startZohoChat) — this stands in for it, in the same spot
+        // AHOYA's button would otherwise be, so only one control ever shows there.
+        <button
+          type="button"
+          onClick={() => {
+            closeZohoChat();
+            setLiveChatOpen(false);
+          }}
+          className="fixed bottom-4 right-4 z-40 inline-flex min-h-12 items-center gap-2 border border-sand bg-navy-950 px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white shadow-lg transition-colors duration-300 hover:bg-navy-800"
+        >
+          Close live chat
+        </button>
+      ) : (
+        <button
+          ref={launcher}
+          type="button"
+          aria-expanded={open}
+          aria-controls={open ? panelId : undefined}
+          onClick={() => setOpen((value) => !value)}
+          className="fixed bottom-4 right-4 z-40 inline-flex min-h-12 items-center gap-2.5 border border-sand bg-navy-950 py-1 pl-1 pr-5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white shadow-lg transition-colors duration-300 hover:bg-navy-800"
+        >
+          <Image
+            src="/ahoya-avatar.png"
+            alt=""
+            aria-hidden
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 rounded-full border border-sand/60 object-cover"
+          />
+          {open ? "Close" : "Ask AHOYA"}
+        </button>
+      )}
     </div>
   );
 }
