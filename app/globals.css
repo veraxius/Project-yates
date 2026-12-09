@@ -15,6 +15,14 @@
   --font-display: var(--font-cormorant), Georgia, serif;
 }
 
+/* Zoho SalesIQ is installed for tracking only (see app/layout.tsx) — its chat
+   bubble is hidden via its own JS API, but this is a CSS backstop in case that
+   widget briefly renders before the hide call runs. */
+#zsiq_float,
+.zsiq_floatmain {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;

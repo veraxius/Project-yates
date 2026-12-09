@@ -37,14 +37,25 @@ const isDev = process.env.NODE_ENV === "development";
 // allowances as GTM or its beacon is silently blocked by this CSP:
 //   script-src  https://static.cloudflareinsights.com
 //   connect-src https://cloudflareinsights.com
+//
+// Zoho SalesIQ (the chat widget loaded in app/layout.tsx) needed, per Zoho's own
+// docs for the widget: its own script host plus the wider *.zoho.com /
+// *.zohopublic.com / *.zohostatic.com / *.zohocdn.com family it pulls assets
+// (static.zohocdn.com serves its JS/CSS bundles) and opens chat sockets from:
+//   script-src  https://*.zohopublic.com https://*.zohostatic.com https://*.zohocdn.com
+//   style-src   https://*.zohopublic.com https://*.zohostatic.com https://*.zohocdn.com
+//   img-src     https://*.zohopublic.com https://*.zohostatic.com https://*.zoho.com https://*.zohocdn.com
+//   font-src    https://*.zohostatic.com https://*.zohocdn.com
+//   connect-src https://*.zoho.com https://*.zohopublic.com https://*.zohocdn.com wss://*.zohopublic.com
+//   frame-src   https://*.zohopublic.com
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com${isDev ? " 'unsafe-eval'" : ""}`, // eval only for dev tooling
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://i.ytimg.com",
-  "font-src 'self' data:",
-  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com${isDev ? " ws: wss:" : ""}`, // ws only for hot reload in dev
-  "frame-src https://www.googletagmanager.com https://www.youtube.com", // noscript fallback iframe (GTM) + landing-page video embed
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://*.zohopublic.com https://*.zohostatic.com https://*.zohocdn.com${isDev ? " 'unsafe-eval'" : ""}`, // eval only for dev tooling
+  "style-src 'self' 'unsafe-inline' https://*.zohopublic.com https://*.zohostatic.com https://*.zohocdn.com",
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://i.ytimg.com https://*.zohopublic.com https://*.zohostatic.com https://*.zoho.com https://*.zohocdn.com",
+  "font-src 'self' data: https://*.zohostatic.com https://*.zohocdn.com",
+  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://*.zoho.com https://*.zohopublic.com https://*.zohocdn.com wss://*.zohopublic.com${isDev ? " ws: wss:" : ""}`, // ws only for hot reload in dev
+  "frame-src https://www.googletagmanager.com https://www.youtube.com https://*.zohopublic.com", // noscript fallback iframe (GTM) + landing-page video embed + SalesIQ chat frame
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

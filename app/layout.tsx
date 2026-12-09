@@ -103,6 +103,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           gtag('js', new Date());
           gtag('config', '${GA_MEASUREMENT_ID}');`}
         </Script>
+        {/* Zoho SalesIQ: installed for the client's tracking/analytics, but its own
+            chat bubble is hidden — the site keeps using its own AHOYA chat button
+            (components/chat/ChatWidget.tsx) as the one visible widget. */}
+        <Script id="zoho-salesiq-init" strategy="afterInteractive">
+          {`window.$zoho=window.$zoho || {};
+          $zoho.salesiq=$zoho.salesiq||{ready:function(){
+            $zoho.salesiq.floatbutton.visible("hide");
+          }}`}
+        </Script>
+        <Script
+          id="zsiqscript"
+          strategy="afterInteractive"
+          src="https://salesiq.zohopublic.com/widget?wc=siq730a8ff268a0653e0956cfdf64818e175180bdf7152c977bfb3c65e7d16749c8"
+        />
         {/* Fixed, build-time JSON authored above, not visitor input. */}
         <script
           type="application/ld+json"
