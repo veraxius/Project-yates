@@ -15,11 +15,14 @@
   --font-display: var(--font-cormorant), Georgia, serif;
 }
 
-/* Zoho SalesIQ is installed for tracking only (see app/layout.tsx) — its chat
-   bubble is hidden via its own JS API, but this is a CSS backstop in case that
-   widget briefly renders before the hide call runs. */
+/* Zoho SalesIQ: its chat bubble is hidden via its own JS API (see
+   app/layout.tsx) and this is a CSS backstop in case it briefly renders before
+   that call runs. Its GDPR cookie-consent banner has no such API — it is
+   AHOYA/n8n, not Zoho, that hands off to a live agent (components/chat/ChatWidget.tsx),
+   so Zoho never needs to ask visitors about its own cookies on this site. */
 #zsiq_float,
-.zsiq_floatmain {
+.zsiq_floatmain,
+#consent_container {
   display: none !important;
 }
 

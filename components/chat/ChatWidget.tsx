@@ -13,6 +13,27 @@ import { useEffect, useId, useRef, useState } from "react";
 
 type Message = { id: number; role: "bot" | "user"; text: string };
 
+// Zoho SalesIQ (loaded in app/layout.tsx, button hidden by default — see
+// globals.css and the ready() call there). We only ever call it from here, to
+// pop its real chat window open once AHOYA/n8n decides the visitor needs a
+// human, so a live agent picks the conversation up from Zoho's own "Chats" tab.
+declare global {
+  interface Window {
+    $zoho?: { salesiq?: { visitor?: { question?: (q: string) => void }; floatwindow?: { visible?: (state: "show" | "hide") => void } } };
+  }
+}
+
+function openZohoChat(question: string) {
+  const salesiq = window.$zoho?.salesiq;
+  if (!salesiq) return;
+  try {
+    salesiq.visitor?.question?.(question);
+  } catch {
+    // Non-essential: the live chat still opens without the pre-filled question.
+  }
+  salesiq.floatwindow?.visible?.("show");
+}
+
 const WELCOME =
   "Ahoy! I'm AHOYA, your YB University guide. Big questions. Bold ambitions. Let's get you started. What's on your mind?";
 const SUGGESTIONS = ["What will I learn?", "How long does it take?", "Do I need yacht experience?"];
@@ -109,7 +130,10 @@ export function ChatWidget({ ready }: { ready: boolean }) {
       } | null;
       if (res.ok && data?.answer) {
         push("bot", data.answer);
-        if (data.handoff && !data.hasEmail) push("bot", "If you'd like a person to follow up, type your email address here.");
+        if (data.handoff) {
+          push("bot", "Let me connect you with a member of our team now.");
+          openZohoChat(text);
+        }
       } else {
         push("bot", data?.error ?? "Sorry, something went wrong. Please try again.");
       }
