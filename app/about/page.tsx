@@ -4,7 +4,7 @@ import { Cta } from "../../components/Cta";
 import { PageHero } from "../../components/PageHero";
 import { Photo } from "../../components/Photo";
 import { Reveal } from "../../components/Reveal";
-import { ENROLL_HREF } from "../../lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, ENROLL_HREF } from "../../lib/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
@@ -337,6 +337,14 @@ export default function AboutPage() {
             <p className="h-display text-4xl text-white/50 sm:text-5xl lg:text-6xl">Make It Yours.</p>
             <div className="rule my-10" />
             <Cta href={ENROLL_HREF} variant="light">EXPLORE YBU LEARN</Cta>
+            <div className="mt-10 flex flex-wrap gap-x-10 gap-y-3 text-white/80">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="underline decoration-sand underline-offset-4 transition-colors hover:text-white">
+                {CONTACT_EMAIL}
+              </a>
+              <a href={`tel:${CONTACT_PHONE_HREF}`} className="underline decoration-sand underline-offset-4 transition-colors hover:text-white">
+                {CONTACT_PHONE}
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ecosystem, footerColumns, socialLinks } from "../lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, ecosystem, footerColumns, socialLinks } from "../lib/site";
 
 function SocialIcon({ id }: { id: (typeof socialLinks)[number]["id"] }) {
   const common = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, "aria-hidden": true } as const;
@@ -63,6 +63,14 @@ export function Footer() {
           <p className="h-display mt-8 max-w-xs text-2xl text-white/80">
             Discover a World. Make It Yours.
           </p>
+          <div className="mt-6 space-y-1 text-sm text-white/70">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="block transition-colors hover:text-white">
+              {CONTACT_EMAIL}
+            </a>
+            <a href={`tel:${CONTACT_PHONE_HREF}`} className="block transition-colors hover:text-white">
+              {CONTACT_PHONE}
+            </a>
+          </div>
           {/* Q&As: kept in the footer for now, but as a clear button so it is easy to spot. */}
           <Link
             href="/faq"

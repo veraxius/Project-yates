@@ -23,6 +23,11 @@ export const COURSE_URL = `${SCHOOL_URL}/course/the-modern-yacht-broker`;
 export const LOGIN_HREF = "/discovery-pass";
 export const ENROLL_HREF = "/discovery-pass";
 
+// Public contact details, shown on the Contact and About pages and in the footer.
+export const CONTACT_EMAIL = "info@ybuniversity.com";
+export const CONTACT_PHONE = "(561) 471-5200";
+export const CONTACT_PHONE_HREF = "+15614715200";
+
 // Social accounts shown as icons in the footer. An icon appears only once its
 // address is filled in, so the footer never shows a dead link.
 // TODO(link): the client still has to send the account addresses.
