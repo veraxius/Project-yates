@@ -125,14 +125,22 @@ const nextConfig: NextConfig = {
       { source: "/privacy-policy", destination: "/privacy", permanent: true },
       { source: "/course", destination: "/learn", permanent: true },
       { source: "/course/yacht-broker-university-certification-course", destination: "/learn", permanent: true },
-      { source: "/student-dashboard", destination: "/discovery-pass", permanent: true },
+      // :path* so a leftover nested page (e.g. the old password-reset form)
+      // still lands somewhere sensible instead of a fresh 404.
+      { source: "/student-dashboard/:path*", destination: "/discovery-pass", permanent: true },
       { source: "/student-registration", destination: "/discovery-pass", permanent: true },
       { source: "/events", destination: "/yb-experience", permanent: true },
       { source: "/cart", destination: "/discovery-pass", permanent: true },
       { source: "/instructor", destination: "/network", permanent: true },
       { source: "/instructors", destination: "/network", permanent: true },
       { source: "/instructor-registration", destination: "/network", permanent: true },
+      { source: "/become_a_teacher", destination: "/network", permanent: true },
       { source: "/contact-old", destination: "/contact", permanent: true },
+      { source: "/privacy-old", destination: "/privacy", permanent: true },
+      { source: "/term_conditions", destination: "/terms", permanent: true },
+      // The on-site checkout removed when enrollment moved to LearnWorlds (see
+      // the /learn/enroll and /welcome redirects above) left this one behind too.
+      { source: "/payment-confirmation", destination: "/learn", permanent: true },
     ];
   },
 
