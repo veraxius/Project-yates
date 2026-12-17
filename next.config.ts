@@ -94,8 +94,45 @@ const nextConfig: NextConfig = {
   // do not remember them forever.
   async redirects() {
     return [
+      // www is a separate, unredirected copy of the whole site (confirmed live:
+      // https://www.ybuniversity.com/ serves 200, not a redirect) - duplicate
+      // content under a second host that the canonical tag alone doesn't fix.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ybuniversity.com" }],
+        destination: "https://ybuniversity.com/:path*",
+        permanent: true,
+      },
+
       { source: "/learn/enroll", destination: "/learn", permanent: false },
       { source: "/welcome", destination: "/learn", permanent: false },
+
+      // Pages from the site that existed before this rebuild (confirmed via
+      // Search Console: Google still has them indexed and they still bring in
+      // real clicks/impressions). Permanent (301) on purpose, to carry that
+      // search equity over to the closest matching page on the new site instead
+      // of losing it to a 404.
+      { source: "/course-overview", destination: "/learn", permanent: true },
+      { source: "/course-overview-old", destination: "/learn", permanent: true },
+      { source: "/career-change-to-yacht-sales", destination: "/discover", permanent: true },
+      { source: "/enroll-now", destination: "/discovery-pass", permanent: true },
+      { source: "/team", destination: "/about", permanent: true },
+      { source: "/yachtsforsale", destination: "/opportunities", permanent: true },
+      { source: "/blogs", destination: "/", permanent: true },
+      { source: "/yacht-broker-license-requirements-florida", destination: "/learn", permanent: true },
+      { source: "/is-yacht-broker-certification-worth-it-florida", destination: "/learn", permanent: true },
+      { source: "/become-a-yacht-broker-in-florida", destination: "/discover", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+      { source: "/course", destination: "/learn", permanent: true },
+      { source: "/course/yacht-broker-university-certification-course", destination: "/learn", permanent: true },
+      { source: "/student-dashboard", destination: "/discovery-pass", permanent: true },
+      { source: "/student-registration", destination: "/discovery-pass", permanent: true },
+      { source: "/events", destination: "/yb-experience", permanent: true },
+      { source: "/cart", destination: "/discovery-pass", permanent: true },
+      { source: "/instructor", destination: "/network", permanent: true },
+      { source: "/instructors", destination: "/network", permanent: true },
+      { source: "/instructor-registration", destination: "/network", permanent: true },
+      { source: "/contact-old", destination: "/contact", permanent: true },
     ];
   },
 
