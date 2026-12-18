@@ -142,6 +142,24 @@ El correo depende del **tipo de formulario**, no del segmento: quien se registra
 
 **Dos advertencias del modelo:** si cambias `YB_CHAT_MODEL` a uno que "razona", sube `max_completion_tokens` en el nodo *Armar petición*. Y las embeddings son `text-embedding-3-large` (3072 dimensiones): la colección debe crearse con ese tamaño, y el flujo 5 trae el nodo que lo hace.
 
+## Newsletter (flujo 8)
+
+- La página principal tiene al pie una casilla con solo el email. Al enviarla, el servidor llama a este flujo (la clave nunca llega al navegador) y la persona ve "You're on the list" solo si n8n confirmó que la guardó.
+- Si el email ya era un Lead de Zoho (por ejemplo llenó un formulario antes), **no se cambia su nombre ni sus datos**: solo recibe la etiqueta `Newsletter`. Si es nuevo, se crea un Lead con apellido "Newsletter subscriber", `Interests` = `Newsletter`, `Consent_Status` = `newsletter_opt_in` y el sitio de origen dentro de `Description`. **No usa ningún campo nuevo de Zoho**: solo campos que ya existen en Leads.
+- El mismo archivo sirve a los dos proyectos: cada uno lo importa en su n8n con su propio Gmail y su propio correo de aviso, pero con la **misma credencial de Zoho** que PBY AHOY!, así los suscriptores de los dos llegan al mismo lugar. Cada web manda su nombre en `site` (aquí "YB University").
+- Límites: 5 intentos por hora desde una misma dirección y 200 en total (en la web); 300 suscripciones y 100 avisos por día (en el flujo).
+- **Todavía no se envía ningún correo a los suscriptores**: este flujo solo los recoge. Para mandar novedades hace falta un texto aprobado y un enlace para darse de baja.
+
+Prueba sin la web, con el flujo **activo**:
+
+```bash
+curl -X POST "URL_DEL_FLUJO_8" \
+  -H "Content-Type: application/json" \
+  -H "X-Webhook-Secret: TU_CLAVE_DEL_NEWSLETTER" \
+  -d '{"email":"tu-correo@example.com","site":"YB University","landing_page":"/"}'
+```
+Debe responder `{"ok":true}`, crear (o etiquetar) el Lead en Zoho y enviar "New newsletter subscriber · YB University" al equipo.
+
 ## LearnWorlds (flujo 6)
 
 **LearnWorlds no publica el formato exacto de sus eventos y yo no lo he visto.** El flujo busca el email y el tipo de evento donde suelen venir y **solo toca Zoho si reconoce las dos cosas**; lo demás te llega por correo con el detalle, para ajustarlo. Mientras `LEARNING_MODE` sea `true` (nodo *Reconocer evento*), recibes también los 10 primeros eventos del día. Cuando el formato esté confirmado, ponlo en `false`.

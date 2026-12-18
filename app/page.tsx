@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Cta } from "../components/Cta";
+import { NewsletterForm } from "../components/NewsletterForm";
 import { Photo } from "../components/Photo";
 import { Reveal } from "../components/Reveal";
 import { RevealWords } from "../components/RevealWords";
@@ -398,6 +399,19 @@ export default function Home() {
             <p className="mt-2 text-white/80">Your yachting journey starts here.</p>
             <div className="mt-10 flex justify-center">
               <Cta href="/#experience" variant="light">EXPLORE YB UNIVERSITY</Cta>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 10. Newsletter */}
+      <section className="bg-navy-950 py-20 text-center text-white lg:py-24">
+        <div className="container-x">
+          <Reveal className="mx-auto max-w-2xl">
+            <p className="eyebrow !text-sand">STAY IN THE LOOP</p>
+            <h2 className="h-display mt-5 text-3xl sm:text-4xl">GET YB UNIVERSITY NEWS IN YOUR INBOX.</h2>
+            <div className="mt-10">
+              <NewsletterForm />
             </div>
           </Reveal>
         </div>
