@@ -47,7 +47,7 @@ export const socialLinks: { id: "instagram" | "facebook" | "x" | "linkedin" | "y
 // Each logo file is white on transparent, in /public.
 export const ecosystem: { name: string; href?: string; logo?: string; logoWidth?: number; logoHeight?: number }[] = [
   { name: "YB University", href: "/", logo: "/yb-university-logo-horizontal-white.png", logoWidth: 160, logoHeight: 38 },
-  { name: "Palm Beach Yachts", href: "https://palmbeachyachts.com", logo: "/palm-beach-yachts-logo-white.png", logoWidth: 160, logoHeight: 28 },
+  { name: "Palm Beach Yachts", href: "https://palmbeachyachts.com", logo: "/palm-beach-yachts-logo-vertical-white.png", logoWidth: 160, logoHeight: 76 },
   { name: "Florida Yacht Sales", href: "https://floridayachtsales.com", logo: "/florida-yacht-sales-logo-white.png", logoWidth: 160, logoHeight: 28 },
   { name: "Peanut Island Yacht Club", href: "https://peanutislandboatclub.com", logo: "/peanut-island-yacht-club-logo-white.png", logoWidth: 160, logoHeight: 28 },
   { name: "Gene Yacht Wizard", href: "https://geneyachtwizard.com", logo: "/gene-yacht-wizard-logo-white.png", logoWidth: 160, logoHeight: 28 },
